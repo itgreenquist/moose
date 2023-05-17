@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -M greenquistit@ornl.gov
+#PBS -m abe
+#PBS -N sinter_cr
+#PBS -l select=10:ncpus=20:mpiprocs=20
+#PBS -l place=scatter:excl
+#PBS -l walltime=168:00:00
+#PBS -j oe
+#PBS -o single3d_cr_r3.out
+#PBS -P nnp
+
+NPROC=200
+INPUT_FILE=single3d_cr.i
+OUTPUT_FILE=single3d_cr_r3.log
+
+module purge
+module load use.moose moose-apps marmot
+echo "DATE: $(date)" > $OUTPUT_FILE
+echo "Modules: " >> $OUTPUT_FILE
+module list >> $OUTPUT_FILE
+echo "" >> $OUTPUT_FILE
+
+echo "Working directory:" >> $OUTPUT_FILE
+echo $PBS_O_WORKDIR >> $OUTPUT_FILE
+echo "" >> $OUTPUT_FILE
+
+cd $PBS_O_WORKDIR
+
+echo "BEGINNING SIMULATION" >> $OUTPUT_FILE
+mpiexec -n $NPROC marmot-opt -i $INPUT_FILE --use-split $NPROC --split-file single3d.cpr --recover single3d_cr_check_cp/0742 --color off >> $OUTPUT_FILE 2>&1
