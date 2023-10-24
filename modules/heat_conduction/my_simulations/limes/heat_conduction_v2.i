@@ -69,7 +69,6 @@
         axis = y
         x_index_in_file = 0
         y_index_in_file = 1
-        xy_in_file_only = false
     []
     [f_heat_gen]
         type = PiecewiseLinear
@@ -333,7 +332,7 @@
     []
     [radial_flux]
         type = SideValueSampler
-        variable = flux_radial
+        variable = 'flux_radial heat_gen_rate'
         boundary = left
         sort_by = y
     []
